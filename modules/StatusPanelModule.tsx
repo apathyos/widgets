@@ -13,6 +13,7 @@ import {
 } from '../lib/rpc';
 import { unpackAccessor } from '../lib/utils/misc';
 import { Spacing } from '@/types/common';
+import { useMonitorGeometry } from '@/hooks/use-monitor-geometry';
 
 export function StatusPanelModule() {
     const { TOP, RIGHT } = Astal.WindowAnchor;
@@ -21,7 +22,9 @@ export function StatusPanelModule() {
     const [isPanelVisible, setIsPanelVisible] = createState(false);
     const [isPanelOpened, setIsPanelOpened] = createState(false);
 
-    const activeMonitorHeight = createComputed(get => get(activeMonitor)?.geometry.height ?? 0);
+    const activeMonitorGeometry = useMonitorGeometry(activeMonitor);
+
+    const activeMonitorHeight = createComputed(get => get(activeMonitorGeometry)?.height ?? 0);
     const isRevealed = createComputed(get => !!(get(isPanelOpened) && get(activeMonitor)));
     let panelVisibilityTimer: Timer | null = null;
 
